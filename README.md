@@ -15,12 +15,26 @@
 | ③ | 비 오는 날의 우산 (복숭아·라벤더·민트·네이비) | 2 | 이별·감정 대처법 |
 | ④ | 네 가지 보석 (로즈 쿼츠·사파이어·에메랄드·아메시스트) | 2 | 몰래 나를 좋아하는 신호 |
 
-각 결과: 유형 이름 · 키워드 태그 3개 · 공감 설명 · 잘 맞는 짝 / 조심할 점 · 결과 공유(링크·텍스트 복사) · 수익 연결 CTA.
+각 결과: 유형 이름 · 키워드 태그 3개 · 공감 설명 · 잘 맞는 짝 / 조심할 점 · 🔒 블러 잠금 티저 · 결과 공유(링크·텍스트 복사) · 하단 CTA.
+
+## 유료 리포트 연결 (심리 × 타로 경계선)
+
+- **홈** · 4종 무료 테스트 아래 `✦ 심리 × 타로 심층 유료 리포트` 섹션
+  - KO(→ [litt.ly/wolha.saju](https://litt.ly/wolha.saju)): 990원 연애 심리 × 타로 속마음 리포트 · 1,900원 정밀 MBTI × 타로 성향 분석 · 2,900원 2027 연애·재물 전환점 리포트 · 4,900원 1:1 맞춤 심리·타로·사주 종합 리포트
+  - EN: [Antique Gold Tarot Journal + 138 stickers ($7.99)](https://dayoungkorean.gumroad.com/l/antique-gold-tarot-journal-stickers) · [Pastel Animal Tarot Deck ($9.99)](https://dayoungkorean.gumroad.com/l/pastel-animal-tarot-deck) · [Wolha in-depth Saju × Tarot reports (litt.ly/wolha.saju)](https://litt.ly/wolha.saju)
+- **결과 화면** · 결과 카드 바로 아래 `🔒 [유형명]에 숨겨진 타로·정밀 MBTI 심층 해석 잠금 해제` 블러 티저(2줄 blur) + `990원~ 심층 리포트 보러가기` 버튼
+- **하단 CTA** · 4종 유료 라인업 + 월하 스토어 + [무료 사주 보기](https://wolha-saju.netlify.app/) (EN: 무료 Wolha reading room)
 
 ## CTA 링크 (실제 판매 중인 상품만 연결)
 
 - KO: [월하 990원~ 심층 리포트 · 1:1 타로 상담](https://litt.ly/wolha.saju) · [무료 사주 보기](https://wolha-saju.netlify.app/)
-- EN: [Antique Gold Tarot Journal + 138 stickers ($7.99)](https://dayoungkorean.gumroad.com/l/antique-gold-tarot-journal-stickers) · [Pastel Animal Tarot Deck ($9.99)](https://dayoungkorean.gumroad.com/l/pastel-animal-tarot-deck) · [Free Wolha reading room](https://dayoung-wolha.github.io/wolha-agentic-web/)
+- EN: [Antique Gold Tarot Journal + 138 stickers ($7.99)](https://dayoungkorean.gumroad.com/l/antique-gold-tarot-journal-stickers) · [Pastel Animal Tarot Deck ($9.99)](https://dayoungkorean.gumroad.com/l/pastel-animal-tarot-deck) · [Wolha in-depth reports](https://litt.ly/wolha.saju) · [Free Wolha reading room](https://dayoung-wolha.github.io/wolha-agentic-web/)
+
+## 검증
+
+- `python3 _src/verify_paid.py` — 390×844 · 320×568 · 1280×800, KO/EN 홈·4종 결과 넘침/링크/블러 확인 → `_shots/paid-*.png`
+- `python3 _src/sweep.py` — 전 라우트(320/360/390/1280) 가로 넘침 0 확인
+- `python3 _src/subset_fonts.py` — 새 문구 글리프까지 자체 호스팅 폰트 재서브셋(_src/glyphs.txt)
 
 ## 파일
 

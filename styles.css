@@ -364,6 +364,7 @@ html[lang="en"] .res-type{font-family:var(--font-en); font-weight:700; font-size
 html[lang="en"] .cta h3{font-family:var(--font-en); font-weight:700; font-size:clamp(17px, 4.8vw, 19px); line-height:1.3;}
 .cta .body{margin:0 0 13px; font-size:13.5px; line-height:1.64; color:#5E5480; font-weight:500; word-break:keep-all; position:relative; z-index:1;}
 .cta-links{display:grid; gap:8px; position:relative; z-index:1;}
+.cta-paid{display:grid; gap:7px; position:relative; z-index:1; margin:0 0 10px;}
 .cta-link{
   display:flex; align-items:center; justify-content:space-between; gap:10px;
   text-decoration:none; padding:12px 14px; border-radius:16px;
@@ -384,6 +385,133 @@ html[lang="en"] .cta h3{font-family:var(--font-en); font-weight:700; font-size:c
   color:#fff; border:0; box-shadow:0 10px 22px rgba(108,83,212,.32);
 }
 .cta-link.main small{color:rgba(255,255,255,.85);}
+
+/* ── Paid reports (home section + CTA lineup) ───────────────────────── */
+.paid{margin-top:26px; animation:rise .44s ease both; scroll-margin-top:70px;}
+.paid-head{margin:0 3px 12px;}
+.paid-eyebrow{
+  display:inline-flex; align-items:center; gap:4px;
+  font-size:11.5px; font-weight:800; letter-spacing:.03em; color:#6C53D4;
+  background:#F1EBFF; border:1px solid rgba(139,114,232,.22);
+  padding:6px 11px; border-radius:999px;
+}
+.paid-title{
+  font-family:var(--font-disp); font-weight:400;
+  font-size:clamp(21px, 5.9vw, 25px); line-height:1.36; color:var(--ink);
+  margin:10px 0 6px; word-break:keep-all;
+}
+html[lang="en"] .paid-title{font-family:var(--font-en); font-weight:700; font-size:clamp(18.5px, 5.2vw, 22px); line-height:1.25;}
+.paid-sub{margin:0; font-size:13.5px; line-height:1.62; color:var(--sub); font-weight:500; word-break:keep-all;}
+.paid-list{display:grid; grid-template-columns:minmax(0,1fr); gap:9px;}
+.paid-item{
+  --pi-bg:linear-gradient(135deg,#fff 30%, #EFEAFF 100%); --pi-ink:#6C53D4; --pi-line:rgba(139,114,232,.26);
+  display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"price go" "body go";
+  align-items:center; column-gap:10px; row-gap:5px;
+  text-decoration:none; padding:12px 12px 12px 13px; border-radius:20px; min-width:0;
+  background:var(--pi-bg); border:1px solid rgba(255,255,255,.95);
+  box-shadow:var(--shadow-sm);
+  transition:transform .13s ease, box-shadow .13s ease;
+}
+.paid-item.t-rose{--pi-bg:linear-gradient(135deg,#fff 30%, #FFE9F0 100%); --pi-ink:#CE4F86; --pi-line:rgba(240,120,165,.30);}
+.paid-item.t-lav{--pi-bg:linear-gradient(135deg,#fff 30%, #EFEAFF 100%); --pi-ink:#6C53D4; --pi-line:rgba(139,114,232,.30);}
+.paid-item.t-gold{--pi-bg:linear-gradient(135deg,#fff 30%, #FFF2CF 100%); --pi-ink:#9A6A0E; --pi-line:rgba(235,170,60,.38);}
+.paid-item.t-mint{--pi-bg:linear-gradient(135deg,#fff 30%, #DFF6EE 100%); --pi-ink:#1F8E70; --pi-line:rgba(63,191,153,.36);}
+.paid-item:active{transform:scale(.985);}
+@media (hover:hover){
+  .paid-item:hover{transform:translateY(-2px); box-shadow:0 14px 28px rgba(112,84,190,.14);}
+}
+.paid-item .pi-price{
+  grid-area:price; justify-self:start;
+  font-family:var(--font-body); font-weight:800; font-size:14px; line-height:1;
+  color:var(--pi-ink); background:#fff; border:1px solid var(--pi-line);
+  padding:5px 10px; border-radius:999px; white-space:nowrap; letter-spacing:-.01em;
+}
+html[lang="en"] .paid-item .pi-price{font-family:var(--font-en); font-weight:700;}
+.paid-item .pi-body{grid-area:body; display:flex; flex-direction:column; gap:2px; min-width:0;}
+.pi-name{font-family:var(--font-disp); font-weight:400; font-size:17px; line-height:1.3; color:var(--ink); word-break:keep-all;}
+html[lang="en"] .pi-name{font-family:var(--font-en); font-weight:700; font-size:15px; line-height:1.25;}
+.pi-desc{font-size:12.5px; font-weight:500; color:var(--sub); line-height:1.45; word-break:keep-all;}
+.pi-go{
+  grid-area:go; width:28px; height:28px; border-radius:50%; flex:0 0 auto;
+  display:grid; place-items:center; background:#fff; border:1px solid var(--pi-line);
+  color:var(--pi-ink); font-size:13px; font-weight:700;
+}
+.paid-item.compact{
+  grid-template-columns:auto minmax(0,1fr) auto; grid-template-areas:"price body go";
+  padding:9px 10px 9px 11px; border-radius:16px; box-shadow:0 3px 10px rgba(120,90,200,.07);
+}
+.paid-item.compact .pi-price{font-size:12.5px; padding:4px 8px;}
+.paid-item.compact .pi-name{font-family:var(--font-body); font-weight:700; font-size:13.5px; line-height:1.32;}
+html[lang="en"] .paid-item.compact .pi-name{font-family:var(--font-body); font-weight:700; font-size:13px; line-height:1.25;}
+.paid-item.compact .pi-go{width:24px; height:24px; font-size:12px;}
+.paid-all{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin-top:10px; text-decoration:none; padding:12px 14px; border-radius:16px;
+  background:linear-gradient(135deg,#8B72E8 0%, #6C53D4 100%);
+  color:#fff; font-weight:700; font-size:14px; line-height:1.3;
+  box-shadow:0 10px 22px rgba(108,83,212,.30);
+  transition:transform .13s ease;
+}
+.paid-all:active{transform:scale(.985);}
+.paid-all .pa-t{display:flex; flex-direction:column; gap:2px; min-width:0;}
+.paid-all small{font-size:11.5px; font-weight:600; color:rgba(255,255,255,.85); word-break:break-all;}
+.paid-all .arrow{font-size:15px; flex:0 0 auto; opacity:.9;}
+.paid-free{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin-top:8px; text-decoration:none; padding:11px 14px; border-radius:16px;
+  background:#fff; border:1px solid var(--line); color:var(--ink);
+  box-shadow:0 4px 12px rgba(112,84,190,.06);
+  transition:transform .13s ease;
+}
+.paid-free:active{transform:scale(.985);}
+.paid-free .pf-t{display:flex; flex-direction:column; gap:2px; min-width:0;}
+.paid-free .pf-t > span{font-size:13.5px; font-weight:700; line-height:1.3;}
+.paid-free small{font-size:11.5px; font-weight:600; color:var(--sub); word-break:break-all;}
+.paid-free .arrow{font-size:15px; color:#6C53D4; flex:0 0 auto;}
+
+/* ── Lock teaser (result screen) ─────────────────────────────────────── */
+.lock{
+  position:relative; overflow:hidden;
+  margin-top:12px; padding:15px 15px 13px; border-radius:24px;
+  background:linear-gradient(150deg,#F4EEFF 0%, #FFECF4 52%, #FFF5DE 100%);
+  border:1.5px dashed rgba(139,114,232,.42);
+  box-shadow:0 12px 28px rgba(120,90,200,.10);
+  animation:rise .4s ease both;
+}
+.lock-title{
+  font-family:var(--font-disp); font-weight:400;
+  font-size:clamp(18px, 5.1vw, 21px); line-height:1.38; color:#3A3059;
+  margin:0 0 10px; word-break:keep-all;
+}
+html[lang="en"] .lock-title{font-family:var(--font-en); font-weight:700; font-size:clamp(15.5px, 4.5vw, 18px); line-height:1.3;}
+.lock-preview{
+  position:relative; overflow:hidden; border-radius:14px;
+  padding:10px 12px 16px; background:rgba(255,255,255,.66);
+  border:1px solid rgba(139,114,232,.16);
+}
+.lock-preview::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to bottom, rgba(255,255,255,0) 42%, rgba(255,255,255,.7) 100%);
+}
+.lock-preview p{
+  margin:0; font-size:13px; font-weight:600; line-height:1.55; color:#5B4E85;
+  word-break:keep-all;
+  filter:blur(4.4px); -webkit-filter:blur(4.4px);
+  user-select:none; -webkit-user-select:none; pointer-events:none;
+}
+.lock-preview p + p{margin-top:4px;}
+.lock-btn{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  margin-top:10px; text-decoration:none; padding:13px 15px; border-radius:16px;
+  background:linear-gradient(135deg,#9B84F0 0%, #745BDB 100%);
+  color:#fff; font-weight:800; font-size:14.5px; line-height:1.25;
+  box-shadow:0 10px 22px rgba(116,91,219,.30);
+  transition:transform .12s ease;
+}
+.lock-btn:active{transform:scale(.98);}
+.lock-btn .arrow{font-size:15px; flex:0 0 auto; opacity:.9;}
+.lock-sub{margin-top:8px; font-size:11.5px; font-weight:600; line-height:1.55; color:var(--sub); text-align:center; word-break:keep-all;}
+.lock-sub a{color:#6C53D4; text-decoration:underline; text-underline-offset:2px; word-break:break-word;}
 
 /* ── More tests ──────────────────────────────────────────────────────── */
 .more{margin-top:22px;}
@@ -428,4 +556,7 @@ html[lang="en"] .more .t-title{font-size:14.5px;}
   .opt{min-height:124px;}
   .t-title{font-size:18px;}
   .pill{font-size:11px; padding:4px 8px;}
+  .paid-item{padding:11px 10px 11px 11px;}
+  .pi-name{font-size:16px;}
+  .lock{padding:13px 12px 12px;}
 }

@@ -760,28 +760,118 @@ const TESTS = [
 const TEST_MAP = {};
 TESTS.forEach(t => { TEST_MAP[t.id] = t; });
 
-/* ── Call-to-action (all links verified live: real products only) ────── */
-const CTA = {
+/* ── Paid reports · lock teaser (심리 × 타로 경계선 유료 연결) ───────── */
+const PAY_URL = 'https://litt.ly/wolha.saju';
+const GUMROAD_JOURNAL = 'https://dayoungkorean.gumroad.com/l/antique-gold-tarot-journal-stickers';
+const GUMROAD_DECK = 'https://dayoungkorean.gumroad.com/l/pastel-animal-tarot-deck';
+const FREE_SAJU = 'https://wolha-saju.netlify.app/';
+const FREE_ROOM = 'https://dayoung-wolha.github.io/wolha-agentic-web/';
+
+const PAID = {
   ko: {
-    aria: '월하 사주·타로 유료 상품 안내',
-    eyebrow: '이 테스트는 맛보기예요',
-    title: '이 직관 테스트는 시작일 뿐 —\n내 사주·타로로 보는 2027 진짜 연애운',
-    body: '생년월일과 타로 카드로 보는 2027년의 연애 흐름. 월하 무료 사주로 먼저 가볍게 확인하고, 더 궁금하면 990원부터 심층 리포트나 1:1 타로 상담으로 이어 가세요.',
-    links: [
-      { main: true, label: '월하 990원~ 심층 리포트 · 1:1 타로 상담', sub: 'litt.ly/wolha.saju', href: 'https://litt.ly/wolha.saju' },
-      { label: '무료 사주 보기 (월하)', sub: 'wolha-saju.netlify.app', href: 'https://wolha-saju.netlify.app/' },
+    aria: '심리 × 타로 심층 유료 리포트',
+    eyebrow: '✦ 심리 × 타로 심층 유료 리포트',
+    title: '심리테스트와 타로,<br>그 미묘한 경계선의 심층 리포트',
+    sub: '무료 테스트 결과 하나로 끝내지 말고 — 무의식 심리와 타로·정밀 MBTI·사주를 이어서 읽어 보세요. 모두 리틀리에서 바로 결제하고 열람할 수 있어요.',
+    storeLabel: '리틀리에서 4종 모두 보기 · 990원~',
+    storeSub: 'litt.ly/wolha.saju',
+    storeHref: PAY_URL,
+    freeLabel: '무료 사주 먼저 보기 (월하)',
+    freeSub: 'wolha-saju.netlify.app',
+    freeHref: FREE_SAJU,
+    items: [
+      { tone: 'rose', price: '990원', name: '연애 심리 × 타로 속마음 리포트', desc: '무의식 연애 패턴 + 상대 속마음 3카드', href: PAY_URL },
+      { tone: 'lav', price: '1,900원', name: '정밀 MBTI × 타로 성향 분석', desc: '겉 MBTI vs 타로로 본 진짜 내면 · 숨은 강점', href: PAY_URL },
+      { tone: 'gold', price: '2,900원', name: '2027 연애·재물 전환점 리포트', desc: '심리 성향별 맞춤 타로 + 사주 월별 흐름', href: PAY_URL },
+      { tone: 'mint', price: '4,900원', name: '1:1 맞춤 심리·타로·사주 종합 리포트', desc: '고민 1가지 지정 + 심층 풀이', href: PAY_URL },
     ],
   },
   en: {
-    aria: 'Wolha tarot products',
-    eyebrow: 'Just the beginning',
-    title: 'This intuition test is just the beginning —\nmeet your real 2027 love fortune in tarot',
-    body: 'Bring tarot home with instant downloads from Dayoung’s Gumroad shop — a hyperlinked tarot journal or a printable 78-card deck — or step into the free Wolha reading room, where your Saju chart and tarot draw run right in the browser.',
-    links: [
-      { main: true, label: 'Antique Gold Tarot Journal + 138 stickers · $7.99', sub: 'dayoungkorean.gumroad.com', href: 'https://dayoungkorean.gumroad.com/l/antique-gold-tarot-journal-stickers' },
-      { label: 'Pastel Animal Tarot Deck · 78 cards · $9.99', sub: 'Printable PDF + PNG · Gumroad', href: 'https://dayoungkorean.gumroad.com/l/pastel-animal-tarot-deck' },
-      { label: 'Free Wolha reading room — Saju & tarot in English', sub: 'dayoung-wolha.github.io/wolha-agentic-web', href: 'https://dayoung-wolha.github.io/wolha-agentic-web/' },
+    aria: 'Psychology × Tarot — in-depth paid reports',
+    eyebrow: '✦ Psychology × Tarot · In-depth paid reports',
+    title: 'Where psychology meets tarot —<br>the in-depth reading',
+    sub: 'Don’t stop at a 10-second result. Bring tarot home with instant downloads from Gumroad, or dive into Wolha’s in-depth Saju × Tarot reports on litt.ly.',
+    storeLabel: 'All Wolha in-depth reports (Korean)',
+    storeSub: 'litt.ly/wolha.saju',
+    storeHref: PAY_URL,
+    freeLabel: 'Free Wolha reading room — Saju & tarot in English',
+    freeSub: 'dayoung-wolha.github.io/wolha-agentic-web',
+    freeHref: FREE_ROOM,
+    items: [
+      { tone: 'gold', price: '$7.99', name: 'Antique Gold Tarot Journal + 138 stickers', desc: 'Hyperlinked digital tarot journal · instant PDF', href: GUMROAD_JOURNAL },
+      { tone: 'rose', price: '$9.99', name: 'Pastel Animal Tarot Deck · 78 cards', desc: 'Printable PDF + PNG deck · instant download', href: GUMROAD_DECK },
+      { tone: 'lav', price: '990 KRW~', name: 'Wolha in-depth Saju × Tarot reports (Korean)', desc: 'Love psychology × tarot · precision MBTI · 2027 · 1:1', href: PAY_URL },
     ],
+  },
+};
+
+/* ── Lock teaser (result screen, right below the result card) ─────────── */
+const LOCK = {
+  ko: {
+    aria: '심층 유료 리포트 잠금 해제',
+    title: (type) => `🔒 ${type}에 숨겨진 타로·정밀 MBTI 심층 해석 잠금 해제`,
+    btn: '990원~ 심층 리포트 보러가기',
+    href: PAY_URL,
+    subHTML: '연애 심리 × 타로 · 정밀 MBTI × 타로 · 2027 전환점 · 1:1 종합 리포트',
+    preview: {
+      love: [
+        '무의식 연애 패턴: 겉으론 쿨한 척, 답장이 늦으면 먼저 불안해지는 순간',
+        '타로 3장으로 읽는 상대의 속마음 — 그리고 2027년 인연이 열리는 달',
+      ],
+      luck: [
+        '뜻밖의 입금이 들어오는 달, 그리고 그 돈을 새어 나가게 하는 소비 습관',
+        '정밀 MBTI로 본 숨은 재능 · 사주 월별로 읽는 2027 재물 흐름 12개월',
+      ],
+      umbrella: [
+        '이별 후 진짜 회복 속도 — 웃는 얼굴 뒤에 남아 있는 감정의 이름',
+        '타로가 짚은 다음 인연이 들어오는 시기, 그리고 반복되는 인연 패턴',
+      ],
+      gem: [
+        '그가 당신에게만 다르게 구는 순간 — 신호 뒤에 숨은 속마음 3카드',
+        '정밀 MBTI × 타로: 당신의 숨은 매력과 고백이 들어오는 타이밍',
+      ],
+    },
+  },
+  en: {
+    aria: 'Unlock the in-depth paid report',
+    title: (type) => `🔒 Unlock the tarot & precision-MBTI deep reading hidden in “${type}”`,
+    btn: 'See the in-depth reports',
+    href: PAY_URL,
+    subHTML: `<a href="${GUMROAD_JOURNAL}" target="_blank" rel="noopener">Antique Gold Tarot Journal · $7.99</a> · <a href="${GUMROAD_DECK}" target="_blank" rel="noopener">Pastel Animal Tarot Deck · $9.99</a>`,
+    preview: {
+      love: [
+        'Unconscious love pattern: acting cool while secretly panicking at a late reply',
+        'Three tarot cards on their true feelings — and the month your 2027 bond opens',
+      ],
+      luck: [
+        'The month surprise money arrives — and the spending habit that leaks it away',
+        'Precision MBTI: your hidden gift · a 12-month 2027 wealth flow from your Saju chart',
+      ],
+      umbrella: [
+        'How fast you really heal — and the feeling still hiding behind your smile',
+        'Tarot’s timing for your next bond, and the pattern you keep repeating',
+      ],
+      gem: [
+        'The moment they act different only with you — 3 cards behind the signal',
+        'Precision MBTI × tarot: your hidden charm and the timing a confession arrives',
+      ],
+    },
+  },
+};
+
+/* ── Call-to-action (bottom of result; links verified live: real products only) ── */
+const CTA = {
+  ko: {
+    aria: '월하 심리 × 타로 심층 리포트 안내',
+    eyebrow: '✦ 심리 × 타로 심층 유료 리포트',
+    title: (type) => `${type}의 다음 장은\n심층 리포트에서 이어져요`,
+    body: '연애 심리 × 타로부터 정밀 MBTI 성향 분석, 2027 연애·재물 전환점, 1:1 종합 리포트까지 — 990원부터 리틀리에서 바로 볼 수 있어요. 무료 사주는 월하 사주 앱에서 먼저 가볍게 확인해 보세요.',
+  },
+  en: {
+    aria: 'Wolha psychology × tarot reports and products',
+    eyebrow: '✦ Psychology × Tarot · In-depth paid reports',
+    title: (type) => `The next chapter of “${type}”\nlives in the in-depth report`,
+    body: 'From love psychology × tarot to precision MBTI and 1:1 deep readings — start at 990 KRW on litt.ly, or bring tarot home with instant downloads from Gumroad. Your free English Saju & tarot reading room is always open.',
   },
 };
 
@@ -869,6 +959,48 @@ function testCardHTML(t, mini) {
   </button>`;
 }
 
+function paidItemHTML(it, compact) {
+  return `<a class="paid-item t-${it.tone}${compact ? ' compact' : ''}" href="${it.href}" target="_blank" rel="noopener">
+      <span class="pi-price">${it.price}</span>
+      <span class="pi-body"><span class="pi-name">${it.name}</span>${compact ? '' : `<span class="pi-desc">${it.desc}</span>`}</span>
+      <span class="pi-go" aria-hidden="true">→</span>
+    </a>`;
+}
+
+function paidSectionHTML() {
+  const p = PAID[state.lang];
+  const items = p.items.map(it => paidItemHTML(it, false)).join('');
+  return `<section class="paid" aria-label="${p.aria}">
+    <div class="paid-head">
+      <span class="paid-eyebrow">${p.eyebrow}</span>
+      <h2 class="paid-title">${p.title}</h2>
+      <p class="paid-sub">${p.sub}</p>
+    </div>
+    <div class="paid-list">${items}</div>
+    <a class="paid-all" href="${p.storeHref}" target="_blank" rel="noopener">
+      <span class="pa-t"><span>${p.storeLabel}</span><small>${p.storeSub}</small></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="paid-free" href="${p.freeHref}" target="_blank" rel="noopener">
+      <span class="pf-t"><span>🌙 ${p.freeLabel}</span><small>${p.freeSub}</small></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </section>`;
+}
+
+function lockHTML(t, r) {
+  const K = LOCK[state.lang];
+  const lines = (K.preview[t.id] || []).map(x => `<p>${x}</p>`).join('');
+  return `<section class="lock" aria-label="${K.aria}">
+    <h3 class="lock-title">${K.title(r.name)}</h3>
+    <div class="lock-preview" aria-hidden="true">${lines}</div>
+    <a class="lock-btn" href="${K.href}" target="_blank" rel="noopener">
+      <span>${K.btn}</span><span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <div class="lock-sub">${K.subHTML}</div>
+  </section>`;
+}
+
 function homeView() {
   const I = UI[state.lang];
   const cards = TESTS.map(t => testCardHTML(t, false)).join('');
@@ -880,6 +1012,7 @@ function homeView() {
     <p class="sub">${I.heroSub}</p>
   </section>
   <section class="tests" aria-label="${I.testsAria}">${cards}</section>
+  ${paidSectionHTML()}
   <p class="foot">${I.foot}</p>`;
 }
 
@@ -924,16 +1057,25 @@ function quizView(route) {
   <p class="foot">${I.foot}</p>`;
 }
 
-function ctaHTML() {
+function ctaHTML(typeName) {
   const c = CTA[state.lang];
-  const links = c.links.map(l => `<a class="cta-link${l.main ? ' main' : ''}" href="${l.href}" target="_blank" rel="noopener">
-      <span class="cl-t"><span>${l.label}</span><small>${l.sub}</small></span>
-      <span class="arrow" aria-hidden="true">→</span></a>`).join('');
+  const p = PAID[state.lang];
+  const items = p.items.map(it => paidItemHTML(it, true)).join('');
   return `<section class="cta" aria-label="${c.aria}">
-    <span class="cta-eyebrow">✦ ${c.eyebrow}</span>
-    <h3>${c.title}</h3>
+    <span class="cta-eyebrow">${c.eyebrow}</span>
+    <h3>${c.title(typeName)}</h3>
     <p class="body">${c.body}</p>
-    <div class="cta-links">${links}</div>
+    <div class="cta-paid">${items}</div>
+    <div class="cta-links">
+      <a class="cta-link main" href="${p.storeHref}" target="_blank" rel="noopener">
+        <span class="cl-t"><span>${p.storeLabel}</span><small>${p.storeSub}</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="cta-link" href="${p.freeHref}" target="_blank" rel="noopener">
+        <span class="cl-t"><span>🌙 ${p.freeLabel}</span><small>${p.freeSub}</small></span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
   </section>`;
 }
 
@@ -982,6 +1124,8 @@ function resultView(route) {
       ${exText ? `<div class="extra"><div class="ex-lbl">✨ ${L.extraLabel}</div><p>${exText}</p></div>` : ''}
     </section>
 
+    ${lockHTML(t, r)}
+
     <div class="duo">
       <div class="mini match"><h4>💞 ${L.matchLabel}</h4><p>${r.match}</p></div>
       <div class="mini caution"><h4>⚠️ ${L.cautionLabel}</h4><p>${r.caution}</p></div>
@@ -995,7 +1139,7 @@ function resultView(route) {
       </div>
     </section>
 
-    ${ctaHTML()}
+    ${ctaHTML(r.name)}
 
     <section class="more" aria-label="${I.more}">
       <h3 class="more-h">${I.more}</h3>
